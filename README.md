@@ -25,8 +25,10 @@ print(message.name, message.fields.login_result)
 | `test.py`, `vectors.txt` | `python3 -m unittest`: bytes that the real client sent, a recorded connection, and every message |
 | [DEBUGGING.md](DEBUGGING.md) | how to see what the client does, running and in its code |
 
-**To change a message** change `messages.txt`, and nothing else. A layout has to be the client's own, with the address
-of the function that reads or sends it beside it: one wrong byte, and the client ends.
+**To change a message** change `messages.txt`. A layout has to be the client's own, with the address of the function that
+reads or sends it beside it: one wrong byte, and the client ends. The names of the fields are ours, and [gate], [bot] and
+the browser client ([web]) use them: who renames one does so there, too. A browser says nothing about a name that is
+missing, it takes zero.
 
 Text is the client's own CP949. The cipher keeps no secrets from who listens: its key is made of what both
 sides send in the open. A browser sends 48 zeros in place of its share, as HTTPS encrypts there.
@@ -35,4 +37,6 @@ A part of [tet-pcbang](https://github.com/pie27182/tet-pcbang), which has the ma
 
 [naegong]: https://github.com/pie27182/tet-naegong
 [gate]: https://github.com/pie27182/tet-gate
+[bot]: https://github.com/pie27182/tet-bot
+[web]: https://github.com/pie27182/tet-web
 [rules]: https://github.com/pie27182/tet-pcbang/blob/main/CONTRIBUTING.md
