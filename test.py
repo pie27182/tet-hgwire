@@ -1,5 +1,5 @@
 """The table against bytes that the real client sent, and against vectors.txt: every message with
-random fields, as tet4-server's codec wrote it. The cipher against a recorded connection."""
+random fields, as the codec before this one wrote it. The cipher against a recorded connection."""
 
 import asyncio
 import random
