@@ -321,6 +321,9 @@ when all are out:
 - A game between teams with too few lines ([rules](https://github.com/pie27182/tet-naegong/blob/main/RULES.md#games)) does not count either. The
   host's client judges that for itself (0x005721F3) and tells the others by
   `Room_OrderTypeAbnormalEndTetris`, but only after the last `IWillDie` has come back.
+- A client ignores the relayed messages of a member until it has that member's
+  `Room_OrderTypeBasicDataTetris` (0x00432210, 0x004E0B90), and shows an empty field for the whole game.
+  So everyone in the room sends it to each newcomer unasked (0x00574050).
 - Who sits out sees a player's field only if that player's client sends it, and it does when it gets
   kind 3 of the watch mode. Ask on its first piece for those already in the room. When someone joins
   during a game, ask the active players who have already placed a piece to send their fields to
@@ -456,7 +459,7 @@ up to 66, 0 for none.
 and y (i32), the six next pieces, the one on hold, u8 items[12], u8 how many, u8 (not known), 2 bytes 0, and
 the number again. If the two differ the file is not whole.
 
-`observer-frame.runtime.bin`, 3328 bytes, the client reads as often, if it sits the game out: "HOV2", the
+`observer-frame.runtime.bin`, 3328 bytes, the client reads as often, whatever its player does: "HOV2", the
 process that it is for, a number that is another one for each game, not 0, how many players, and then
 
 | at | for each of six players | |
@@ -465,12 +468,13 @@ process that it is for, a number that is another one for each game, not 0, how m
 | 2176 + 192 *i* | char name[32], title[64], 내공[64]; grade, team, the falling piece, its x and y | |
 
 The keys 1 to 6 choose whose field is the big one; the choice goes into `observer-selection.runtime.bin`
-(0x00666000). While there is such a file the client shows no other fields, so the launcher writes it only
-when it has those of all who play; two seconds after the last one they disappear. The client tells its
+(0x00666000). While there is such a file the client shows no other fields, and draws the big one over the
+player's own, even in practice. So only those get it who have pressed the watch button (section 8), not
+those who wait for the next game, and the launcher writes it only when it has the fields of all who play; two seconds after the last one they disappear. The client tells its
 process as the sender of its messages, in `wParam`.
 
-The launcher of a player sends the field, the server passes it on to the launchers of those who sit
-that game out, and answers when there is nobody. The web client sends the same bytes by itself. A player
+The launcher of a player sends the field, the server passes it on to the launchers of those who watch
+that game, and answers when there is nobody. The web client sends the same bytes by itself. A player
 who has neither leaves the others with the small fields that the clients make by themselves.
 
 The fans' build reads two more files that this launcher does not write: `observer-list.runtime.bin`
