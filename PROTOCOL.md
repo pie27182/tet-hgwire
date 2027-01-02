@@ -470,8 +470,9 @@ process that it is for, a number that is another one for each game, not 0, how m
 The keys 1 to 6 choose whose field is the big one; the choice goes into `observer-selection.runtime.bin`
 (0x00666000). While there is such a file the client shows no other fields, and draws the big one over the
 player's own, even in practice. So only those get it who have pressed the watch button (section 8), not
-those who wait for the next game, and the launcher writes it only when it has the fields of all who play; two seconds after the last one they disappear. The client tells its
-process as the sender of its messages, in `wParam`.
+those who wait for the next game, and the launcher writes it only when it has the fields of all who play;
+two seconds after the last one they disappear. The client tells its process as the sender of its
+messages, in `wParam`.
 
 The launcher of a player sends the field, the server passes it on to the launchers of those who watch
 that game, and answers when there is nobody. The web client sends the same bytes by itself. A player
